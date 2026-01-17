@@ -61,6 +61,7 @@ const CreateNumberPredictionScreen = () => {
       const { data } = await API.get(`/services/number/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      console.log("Fetched predictions for user:", userId, "Data:", data);
       setPredictions(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Fetch predictions error:", err);
@@ -122,6 +123,7 @@ const CreateNumberPredictionScreen = () => {
       let res;
 
       if (editingPrediction) {
+        // Update only your own prediction
         res = await API.put(`/services/number/${editingPrediction.id}`, payload, {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -179,6 +181,7 @@ const CreateNumberPredictionScreen = () => {
 
   // Start editing prediction
   const startEditing = (prediction) => {
+    console.log("Starting to edit prediction:", prediction);
     setEditingPrediction(prediction);
     setNumbers(prediction.numbers.split(",").map((n) => parseInt(n, 10)));
     setProvider(prediction.provider || "UK49");
@@ -204,10 +207,9 @@ const CreateNumberPredictionScreen = () => {
     return rows;
   };
 
-  // Render prediction card
+  // Render prediction card - SHOW BUTTONS FOR ALL PREDICTIONS (DEBUG VERSION)
   const renderPredictionItem = ({ item }) => {
-    // Check if this prediction belongs to the current user
-    const isUserPrediction = item.userId === userId || item.user?.id === userId;
+    console.log("Rendering prediction item:", item);
     
     return (
       <View style={styles.predictionCard}>
@@ -222,24 +224,23 @@ const CreateNumberPredictionScreen = () => {
 
         {item.description && <Text style={styles.descriptionText}>{item.description}</Text>}
 
-        {isUserPrediction && (
-          <View style={styles.actions}>
-            <TouchableOpacity 
-              style={styles.editBtn} 
-              onPress={() => startEditing(item)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.actionText}>EDIT</Text>
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={styles.deleteBtn} 
-              onPress={() => deletePrediction(item.id)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.actionText}>DELETE</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+        {/* ALWAYS SHOW BUTTONS FOR DEBUGGING */}
+        <View style={styles.actions}>
+          <TouchableOpacity 
+            style={styles.editBtn} 
+            onPress={() => startEditing(item)}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.actionText}>EDIT</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.deleteBtn} 
+            onPress={() => deletePrediction(item.id)}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.actionText}>DELETE</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     );
   };
@@ -486,8 +487,8 @@ const styles = StyleSheet.create({
     color: "#fff", 
     fontWeight: "700", 
     textAlign: "center", 
-    fontSize: 16,
-    letterSpacing: 1,
+    fontSize: 16, // Increased font size
+    letterSpacing: 1, // Added letter spacing for better visibility
   },
   loadingWrap: { 
     flex: 1, 

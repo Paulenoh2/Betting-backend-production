@@ -15,8 +15,14 @@ import CreateSoccerPredictionScreen from './components/CreateSoccerPredictionScr
 import SoccerPredictionScreen from './components/SoccerPredictionScreen';
 import NumbersPredictionScreen from './components/NumbersPredictionScreen';
 import CreateNumberPredictionScreen from './components/CreateNumberPredictionScreen';
+import CreateCodePredictionScreen from './components/CreateCodePredictionScreen';
+import CodePredictionScreen from './components/CodePreditionScreen';
+
+
+
 import ProfileScreen from './components/ProfileScreen';
-import PostMenuScreen from './components/PostMenuScreen';
+//import PostMenuScreen from './components/PostMenuScreen';
+
 
 // Header & Footer
 import Header from './components/Header';
@@ -65,6 +71,14 @@ const AppNavigator = () => {
             )}
           </Stack.Screen>
 
+          <Stack.Screen name="Profile">
+            {props => (
+              <AppLayout>
+                <ProfileScreen {...props} />
+              </AppLayout>
+            )}
+          </Stack.Screen>
+
           <Stack.Screen name="CreatePrediction">
             {props => (
               <AppLayout>
@@ -97,21 +111,26 @@ const AppNavigator = () => {
             )}
           </Stack.Screen>
 
-          <Stack.Screen name="Profile">
+       
+          <Stack.Screen name="CreateCode">
             {props => (
               <AppLayout>
-                <ProfileScreen {...props} />
+                <CreateCodePredictionScreen {...props} />
               </AppLayout>
-            )}
+            )} 
           </Stack.Screen>
 
-          <Stack.Screen name="Menu">
+          
+          <Stack.Screen name="ViewCode">
             {props => (
               <AppLayout>
-                <PostMenuScreen {...props} />
+                <CodePredictionScreen {...props} />
               </AppLayout>
-            )}
+            )} 
           </Stack.Screen>
+
+      
+
         </>
       )}
     </Stack.Navigator>

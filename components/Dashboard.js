@@ -22,9 +22,10 @@ const sliderImages = [
 ];
 
 const postRoutes = [
-  { id: 1, name: "Create Soccer", screen: "CreatePrediction" },
-  { id: 2, name: "Create Number", screen: "CreateNumberPrediction" },
- 
+  { id: 1, name: "Predict Soccer", screen: "CreatePrediction" },
+  { id: 2, name: "Predict Number", screen: "CreateNumberPrediction" },
+    { id: 3, name: "Post Code", screen: "CreateCode" },
+    
 ];
 
 export default function Dashboard({ navigation }) {
@@ -132,46 +133,50 @@ export default function Dashboard({ navigation }) {
                   numberOfLines={1}
                   adjustsFontSizeToFit
                 >
-                  View Matches Predictions / Codes
+                  View Popular Matches Predictions 
                 </Text>
               </TouchableOpacity>
 
+               <TouchableOpacity onPress={() => navigation.navigate("ViewCode")}>
+                <Text style={styles.cardItem}>⚽Codes Predictions</Text>
+              </TouchableOpacity>
+
+
               <TouchableOpacity onPress={() => navigation.navigate("SoccerPrediction")}>
-                <Text style={styles.cardItem}>⚽ View Soccer Predictions</Text>
+                <Text style={styles.cardItem}>⚽Soccers Predictions|Sport Stake|Soccer13</Text>
               </TouchableOpacity>
                  
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>⚽ View Number Predictions</Text>
-              </TouchableOpacity>
-              
+          
 
               <Text
                   style={styles.cardTitle}
                   numberOfLines={1}
                   adjustsFontSizeToFit
                 >
+                  <></>
+                  
                    Other Related Soccer Predictions
                 </Text>
-              
-              <TouchableOpacity onPress={() => navigation.navigate("SportStake")}>
-                <Text style={styles.cardItem}>⚽ South Africa Sport Stake</Text>
+                     {/* ===== SPORT STAKE ===== */}
+              <TouchableOpacity onPress={() => navigation.navigate("CreatePrediction")}>
+                <Text style={styles.cardItem}>⚽ Create Sport Stake PRedictions</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => navigation.navigate("Soccer13")}>
-                <Text style={styles.cardItem}>⚽ Soccer 13</Text>
+
+              <TouchableOpacity onPress={() => navigation.navigate("SoccerPrediction")}>
+                <Text style={styles.cardItem}>⚽ View all  Sport Stake Predictions</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => navigation.navigate("Soccer10")}>
-                <Text style={styles.cardItem}>⚽ Soccer 10</Text>
+
+                   {/* ===== SOCCER 13===== */}
+              <TouchableOpacity onPress={() => navigation.navigate("CreatePrediction")}>
+                <Text style={styles.cardItem}> ⚽ Create Soccer 13 Predictions</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => navigation.navigate("Soccer6")}>
-                <Text style={styles.cardItem}>⚽ Soccer 6</Text>
+             <TouchableOpacity onPress={() => navigation.navigate("SoccerPrediction")}>
+                <Text style={styles.cardItem}>⚽ View  all Soccer  13 Predictions</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => navigation.navigate("Soccer4")}>
-                <Text style={styles.cardItem}>⚽ Soccer 4</Text>
-              </TouchableOpacity>
             </View>
           </View>
 
@@ -194,29 +199,14 @@ export default function Dashboard({ navigation }) {
                   numberOfLines={1}
                   adjustsFontSizeToFit
                 >
-                  Some Popular Number Predictions
+                  Some Popular Numbers Predictions
                 </Text>
               </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>🔢 UK49</Text>
+              
+                  <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
+                <Text style={styles.cardItem}>⚽ View  Numbers Predictions</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>🔢 Goslotto 7/69</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>🔢 SA Lottery</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>🔢 PowerBall</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={() => navigation.navigate("NumberPrediction")}>
-                <Text style={styles.cardItem}>🔢 EuroMillions</Text>
-              </TouchableOpacity>
             </View>
           </View>
         </View>

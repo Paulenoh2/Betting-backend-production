@@ -44,7 +44,7 @@ export default function CreateSoccerPredictionsScreen() {
 
   const startEditing = (prediction) => {
     setEditingPrediction(prediction);
-    setFormData(prediction.entries.map(e => ({ ...e })));
+    setFormData(prediction.entries.map((e) => ({ ...e })));
   };
 
   const deletePrediction = (id) => {
@@ -59,7 +59,7 @@ export default function CreateSoccerPredictionsScreen() {
             await API.delete(`${BASE_URL}/${id}`, {
               headers: { Authorization: `Bearer ${token}` },
             });
-            setPredictions(prev => prev.filter(p => p.id !== id));
+            setPredictions((prev) => prev.filter((p) => p.id !== id));
           } catch {
             Alert.alert("Delete failed");
           }
@@ -79,14 +79,14 @@ export default function CreateSoccerPredictionsScreen() {
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        setPredictions(prev =>
-          prev.map(p => (p.id === editingPrediction.id ? res.data : p))
+        setPredictions((prev) =>
+          prev.map((p) => (p.id === editingPrediction.id ? res.data : p))
         );
       } else {
         const res = await API.post(BASE_URL, payload, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        setPredictions(prev => [res.data, ...prev]);
+        setPredictions((prev) => [res.data, ...prev]);
       }
 
       setFormData([{ matchName: "", scorePrediction: "", soccerCode: "" }]);
@@ -111,7 +111,7 @@ export default function CreateSoccerPredictionsScreen() {
               placeholder="Match Name"
               placeholderTextColor="#666"
               value={f.matchName}
-              onChangeText={t => {
+              onChangeText={(t) => {
                 const copy = [...formData];
                 copy[i].matchName = t;
                 setFormData(copy);
@@ -123,7 +123,7 @@ export default function CreateSoccerPredictionsScreen() {
               placeholder="Score Prediction"
               placeholderTextColor="#666"
               value={f.scorePrediction}
-              onChangeText={t => {
+              onChangeText={(t) => {
                 const copy = [...formData];
                 copy[i].scorePrediction = t;
                 setFormData(copy);
@@ -135,7 +135,7 @@ export default function CreateSoccerPredictionsScreen() {
               placeholder="Bet Code (optional)"
               placeholderTextColor="#666"
               value={f.soccerCode}
-              onChangeText={t => {
+              onChangeText={(t) => {
                 const copy = [...formData];
                 copy[i].soccerCode = t;
                 setFormData(copy);
@@ -143,6 +143,19 @@ export default function CreateSoccerPredictionsScreen() {
             />
           </View>
         ))}
+
+        {/* ADD ENTRY BUTTON */}
+        <TouchableOpacity
+          style={[styles.saveBtn, { backgroundColor: "#17a2b8", marginTop: 0 }]}
+          onPress={() =>
+            setFormData((prev) => [
+              ...prev,
+              { matchName: "", scorePrediction: "", soccerCode: "" },
+            ])
+          }
+        >
+          <Text style={styles.saveText}>+ ADD ENTRY</Text>
+        </TouchableOpacity>
 
         <TouchableOpacity style={styles.saveBtn} onPress={handleSubmit}>
           <Text style={styles.saveText}>
@@ -152,20 +165,14 @@ export default function CreateSoccerPredictionsScreen() {
       </View>
 
       {/* PREDICTIONS - ONE PER ROW */}
-      {predictions.map(p => (
+      {predictions.map((p) => (
         <View key={p.id} style={styles.predictionCard}>
           {p.entries.map((e, i) => (
             <View key={i} style={styles.entryContainer}>
-              <Text style={styles.predictionText}>
-                {e.matchName}
-              </Text>
-              <Text style={styles.scoreText}>
-                → {e.scorePrediction}
-              </Text>
+              <Text style={styles.predictionText}>{e.matchName}</Text>
+              <Text style={styles.scoreText}>{e.scorePrediction}</Text>
               {e.soccerCode ? (
-                <Text style={styles.betCodeText}>
-                  Code: {e.soccerCode}
-                </Text>
+                <Text style={styles.betCodeText}>Code: {e.soccerCode}</Text>
               ) : null}
             </View>
           ))}
