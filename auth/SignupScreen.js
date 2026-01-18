@@ -13,6 +13,11 @@ import {
 import API from '../config/API';
 import { Ionicons } from '@expo/vector-icons';
 
+/* 🔒 SAFE COLORS FOR ALL ANDROID DEVICES */
+const INPUT_TEXT_COLOR = '#111827';   // dark readable text
+const PLACEHOLDER_COLOR = '#6B7280';  // visible on all phones
+const INPUT_BG_COLOR = '#FFFFFF';
+
 const SignupScreen = ({ navigation }) => {
   const [fullName, setFullName] = useState('');
   const [username, setUsername] = useState('');
@@ -26,7 +31,6 @@ const SignupScreen = ({ navigation }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // Password validation rule
   const isPasswordValid = (pass) => {
     const regex = /^(?=.*[A-Z])(?=.*[0-9]).{6,}$/;
     return regex.test(pass);
@@ -79,15 +83,31 @@ const SignupScreen = ({ navigation }) => {
         <View style={styles.signupForm}>
           <Text style={styles.title}>Sign Up</Text>
 
-          <TextInput style={styles.input} placeholder="Full Name *" value={fullName} onChangeText={setFullName} />
-          <TextInput style={styles.input} placeholder="Username *" value={username} onChangeText={setUsername} />
+          <TextInput
+            style={styles.input}
+            placeholder="Full Name *"
+            placeholderTextColor={PLACEHOLDER_COLOR}
+            value={fullName}
+            onChangeText={setFullName}
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Username *"
+            placeholderTextColor={PLACEHOLDER_COLOR}
+            value={username}
+            onChangeText={setUsername}
+          />
+
           <TextInput
             style={styles.input}
             placeholder="Email *"
+            placeholderTextColor={PLACEHOLDER_COLOR}
             value={email}
             onChangeText={setEmail}
             autoCapitalize="none"
             keyboardType="email-address"
+            textContentType="emailAddress"
           />
 
           {/* Password */}
@@ -95,6 +115,7 @@ const SignupScreen = ({ navigation }) => {
             <TextInput
               style={[styles.input, { flex: 1 }]}
               placeholder="Password *"
+              placeholderTextColor={PLACEHOLDER_COLOR}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -104,17 +125,20 @@ const SignupScreen = ({ navigation }) => {
                 <Text style={styles.validCheck}>✓</Text>
               )}
               <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                <Ionicons name={showPassword ? 'eye' : 'eye-off'} size={20} color="#888" />
+                <Ionicons
+                  name={showPassword ? 'eye' : 'eye-off'}
+                  size={20}
+                  color="#6B7280"
+                />
               </TouchableOpacity>
             </View>
           </View>
 
-          {/* ✅ Password validation message */}
           {password.length > 0 && (
             <Text
               style={[
                 styles.validationText,
-                { color: isPasswordValid(password) ? 'green' : '#888' },
+                { color: isPasswordValid(password) ? 'green' : '#6B7280' },
               ]}
             >
               Password must be at least 6 characters, include 1 uppercase letter and 1 number
@@ -126,27 +150,57 @@ const SignupScreen = ({ navigation }) => {
             <TextInput
               style={[styles.input, { flex: 1 }]}
               placeholder="Confirm Password *"
+              placeholderTextColor={PLACEHOLDER_COLOR}
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               secureTextEntry={!showConfirmPassword}
             />
             <View style={styles.passwordIcons}>
               <TouchableOpacity onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
-                <Ionicons name={showConfirmPassword ? 'eye' : 'eye-off'} size={20} color="#888" />
+                <Ionicons
+                  name={showConfirmPassword ? 'eye' : 'eye-off'}
+                  size={20}
+                  color="#6B7280"
+                />
               </TouchableOpacity>
             </View>
           </View>
 
-          <TextInput style={styles.input} placeholder="Phone Number (Optional)" value={phoneNumber} onChangeText={setPhoneNumber} />
-          <TextInput style={styles.input} placeholder="Birth Date (Optional) - YYYY-MM-DD" value={birthDate} onChangeText={setBirthDate} />
-          <TextInput style={styles.input} placeholder="Gender (Optional)" value={gender} onChangeText={setGender} />
+          <TextInput
+            style={styles.input}
+            placeholder="Phone Number (Optional)"
+            placeholderTextColor={PLACEHOLDER_COLOR}
+            value={phoneNumber}
+            onChangeText={setPhoneNumber}
+            keyboardType="phone-pad"
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Birth Date (Optional) - YYYY-MM-DD"
+            placeholderTextColor={PLACEHOLDER_COLOR}
+            value={birthDate}
+            onChangeText={setBirthDate}
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Gender (Optional)"
+            placeholderTextColor={PLACEHOLDER_COLOR}
+            value={gender}
+            onChangeText={setGender}
+          />
 
           <TouchableOpacity
             style={[styles.button, isLoading && styles.buttonDisabled]}
             onPress={handleSignup}
             disabled={isLoading}
           >
-            {isLoading ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign Up</Text>}
+            {isLoading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Sign Up</Text>
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity onPress={() => navigation.navigate('Login')}>
@@ -160,6 +214,7 @@ const SignupScreen = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   scrollContainer: { flexGrow: 1 },
+
   signupContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -168,6 +223,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#315265ff',
     minHeight: '100%',
   },
+
   signupForm: {
     marginTop: 60,
     backgroundColor: '#fff',
@@ -177,6 +233,7 @@ const styles = StyleSheet.create({
     maxWidth: 420,
     elevation: 10,
   },
+
   title: {
     textAlign: 'center',
     marginBottom: 25,
@@ -184,23 +241,30 @@ const styles = StyleSheet.create({
     color: '#2c3e50',
     fontWeight: 'bold',
   },
+
   input: {
     width: '100%',
-    padding: 12,
-    borderColor: '#ddd',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderColor: '#D1D5DB',
     borderWidth: 1,
     borderRadius: 8,
     marginBottom: 15,
+    color: INPUT_TEXT_COLOR,
+    backgroundColor: INPUT_BG_COLOR,
   },
+
   validationText: {
     fontSize: 13,
     marginBottom: 10,
   },
+
   validCheck: {
     color: 'green',
     fontWeight: 'bold',
     marginRight: 8,
   },
+
   button: {
     width: '100%',
     padding: 12,
@@ -209,8 +273,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 15,
   },
-  buttonDisabled: { backgroundColor: '#ccc' },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
+
+  buttonDisabled: {
+    backgroundColor: '#ccc',
+  },
+
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+
   loginLink: {
     width: '100%',
     padding: 12,
@@ -220,11 +293,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     borderRadius: 8,
   },
+
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
   },
+
   passwordIcons: {
     position: 'absolute',
     right: 15,
